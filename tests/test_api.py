@@ -6,7 +6,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from atelier.ml.dataset import FAULTS, FEATURES
+from atelier.ml.dataset import FAULTS
 from tests.helpers import fake_plates
 
 try:

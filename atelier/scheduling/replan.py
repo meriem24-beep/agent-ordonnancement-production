@@ -6,7 +6,7 @@ replanification garde exactement sa machine, son opérateur et ses horaires
 """
 from __future__ import annotations
 
-from datetime import date, datetime, time, timedelta
+from datetime import datetime, time, timedelta
 
 import pandas as pd
 

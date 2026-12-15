@@ -15,7 +15,7 @@ Aucune valeur aléatoire n'est tirée : le même fichier source donne le même s
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np

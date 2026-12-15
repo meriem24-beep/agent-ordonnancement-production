@@ -19,7 +19,8 @@ def test_bpe_compresses_trained_text():
 
 
 def test_bpe_special_tokens_and_save_load(tmp_path=None):
-    import tempfile, pathlib
+    import tempfile
+    import pathlib
     tok = BPETokenizer.train(TEXT, 300)
     ids = tok.encode("planning", bos=True, eos=True)
     assert ids[0] == tok.bos_id and ids[-1] == tok.eos_id
