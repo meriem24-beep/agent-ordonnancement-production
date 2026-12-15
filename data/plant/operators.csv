@@ -1,0 +1,11 @@
+operator_id,operator_name,skills,shift_start,shift_end
+OP01,Amina,decoupe;pliage,08:00,16:00
+OP02,Youssef,decoupe,08:00,16:00
+OP03,Salma,pliage;soudage,08:00,16:00
+OP04,Mehdi,soudage,08:00,16:00
+OP05,Nour,peinture,08:00,16:00
+OP06,Omar,peinture;assemblage,08:00,16:00
+OP07,Lina,assemblage;controle,08:00,16:00
+OP08,Karim,decoupe;pliage;assemblage;controle,08:00,16:00
+OP09,Imane,soudage;assemblage;controle,08:00,16:00
+OP10,Rachid,pliage;peinture,08:00,12:00

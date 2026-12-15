@@ -1,0 +1,24 @@
+\section{Données}
+\redacteur{\acompleter[nom]}
+
+\subsection{Source, licence et description}
+\begin{table}[H]\centering
+\caption{Description du jeu de données}\label{tab:donnees}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Source & Steel Plates Faults, Semeion (Rome), miroir Kaggle \texttt{uciml/faulty-steel-plates} et dépôt UCI n°198 \citep{jeu-de-donnees} \\
+Nature & Données réelles : mesures extraites d'images de plaques d'acier \\
+Licence & Creative Commons Attribution 4.0 \\
+Volume & 1941 plaques, 27 variables, 7 types de défaut \\
+Format & Tableau CSV numérique, sans valeur manquante \\
+Données personnelles & Aucune \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Le fichier est téléchargé par \texttt{scripts/download\_data.py} (empreinte SHA-256 consignée) ; aucune donnée n'est générée. Particularité : chaque plaque présente un défaut, le modèle classe donc le \emph{type} de défaut.
+
+\subsection{Prétraitement}
+Aucune valeur n'est modifiée ni imputée. Les contrôles qualité (valeurs manquantes, doublons, variables constantes, étiquettes multiples, déséquilibre) sont calculés sur le fichier réel. Pour le classifieur : séparation stratifiée 80/20 (graine 42) \emph{avant} toute transformation ; la mise à l'échelle est apprise dans le \texttt{Pipeline}, pli par pli. Pour le scénario d'atelier : des plaques réelles, échantillonnées régulièrement, forment les ordres ; la famille dépend de l'épaisseur, les durées de la quantité et de la surface ; aucun tirage aléatoire.
+
+\subsection{Jeu de test}
+Classifieur : \MLNtest{} plaques réelles jamais utilisées pour l'apprentissage ni pour le choix du modèle ou du seuil, évaluées une seule fois. Mini-LLM : une paire question-réponse sur cinq du corpus est écartée de l'entraînement ; les questions inédites sont évaluées avec le contexte retrouvé.

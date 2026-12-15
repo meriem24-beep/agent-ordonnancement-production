@@ -1,0 +1,21 @@
+\section{Architecture}
+\redacteur{\acompleter[nom]}
+
+\insererfigure{architecture.pdf}{0.95}{Architecture du système}{fig:architecture}
+
+\subsection{Composants}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Données réelles} (F1) : \texttt{atelier/ml/dataset.py} télécharge et contrôle le jeu Kaggle/UCI.
+\item \textbf{Classifieur} (F1) : \texttt{atelier/ml/train.py} compare quatre modèles par validation croisée, évalue une fois sur le test, choisit le seuil d'abstention hors-pli.
+\item \textbf{Scénario et passerelle qualité} (F2) : les ordres sont dérivés des plaques réelles ; le défaut prédit fixe la durée d'une opération de contrôle et de retouche.
+\item \textbf{Ordonnancement} (F2) : OR-Tools CP-SAT, repli sur une heuristique par échéance ; \textbf{validateur indépendant} qui ne se fie pas au statut du solveur.
+\item \textbf{Replanification} (F3) : gel des opérations commencées, proposition expliquée, validation humaine.
+\item \textbf{Mini-LLM} (F4) : tokenizer BPE, Transformer causal PyTorch, recherche TF-IDF, assistant RAG.
+\item \textbf{API FastAPI} et \textbf{frontend React/TypeScript} (F5).
+\end{itemize}
+
+\subsection{Parcours d'une requête}
+Le frontend appelle \texttt{POST /api/v1/schedule/solve} ; l'API contrôle la clé, résout, fait valider le planning par le validateur indépendant, journalise l'action et renvoie le planning, les indicateurs et le verdict. Pour une plaque, \texttt{POST /api/v1/ml/predict} valide l'entrée, calcule les probabilités du \texttt{Pipeline} complet, décide l'abstention et associe l'action corrective.
+
+\subsection{Agents et orchestration}
+Sans objet : le système est composé de sous-systèmes déterministes (solveur, validateur) et d'un assistant de consultation. L'assistant ne prend aucune décision d'affectation.

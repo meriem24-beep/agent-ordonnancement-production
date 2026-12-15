@@ -1,0 +1,28 @@
+\section{Évaluation}
+\redacteur{\acompleter[nom]}
+
+\subsection{Résultats}
+\begin{table}[H]\centering
+\caption{Résultats mesurés (générés depuis \texttt{models/*.json})}\label{tab:resultats}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+Critère & Cible & Mesuré \\
+\midrule
+Classifieur : F1 macro sur le test & supérieur à la référence naïve (\MLBase) & \MLFone \\
+Classifieur : exactitude équilibrée & --- & \MLBal \\
+Abstention : couverture au seuil \MLThr & --- & \MLCov \\
+Abstention : exactitude des décisions conservées & --- & \MLAccKept \\
+Mini-LLM : perplexité de validation & --- & \LLMPpl \\
+Mini-LLM : F1 sur les mots, questions inédites & --- & \LLMFone \\
+Mini-LLM : appui sur les sources & --- & \LLMGround \\
+Planning : verdict du validateur indépendant & PASS & PASS (contrôlé par les tests et à chaque résolution) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Modèle retenu : \MLBest{}. Le mini-LLM compte \LLMParams{} paramètres, entraîné \LLMSteps{} étapes en \LLMSeconds{} s.
+
+\subsection{Protocole}
+Classifieur : \MLNtrain{} plaques d'apprentissage et \MLNtest{} de test (séparation stratifiée, graine 42) ; comparaison de quatre modèles par validation croisée sur l'apprentissage seul ; test utilisé une fois ; seuil d'abstention choisi hors-pli. Mini-LLM : perte de validation sur les derniers 8\,\% des tokens, et évaluation sur des questions écartées de l'entraînement. Planning : le validateur relit les données et le planning exportés et vérifie couverture, durées, calendriers, compétences, précédences, conflits, pannes, absences, réglages et gel.
+
+\subsection{Analyse des erreurs}
+\acompleter[à rédiger après exécution : classes les plus confondues d'après la matrice de confusion de l'application (page IA), fréquence, deux exemples de plaques commentés ; réponses du mini-LLM mal appuyées sur leurs sources dans models/minillm\_report.json]

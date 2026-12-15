@@ -1,0 +1,18 @@
+[project]
+name = "atelier-ia"
+version = "1.0.0"
+description = "Ordonnancement de production piloté par IA : classifieur de défauts (dataset réel), mini-LLM maison, API FastAPI et frontend React."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+extend-exclude = ["atelier/scheduling/solver_cp_sat.py", "atelier/scheduling/validator.py", "frontend", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501", "E701", "E702", "E741", "I001"]

@@ -1,0 +1,11 @@
+machine_id,machine_type,machine_name,available_minutes_per_day,tool_id
+M_DEC_01,decoupe,Laser fibre 1,480,T_DEC
+M_DEC_02,decoupe,Laser fibre 2,420,T_DEC
+M_PLI_01,pliage,Presse plieuse 1,450,T_PLI
+M_PLI_02,pliage,Presse plieuse 2,360,T_PLI
+M_SOU_01,soudage,Poste soudage 1,420,T_SOU
+M_PEI_01,peinture,Cabine peinture 1,420,T_PEI
+M_ASS_01,assemblage,Poste assemblage 1,480,T_ASS
+M_ASS_02,assemblage,Poste assemblage 2,360,T_ASS
+M_CTL_01,controle,Poste contrôle et retouche 1,480,T_CTL
+M_CTL_02,controle,Poste contrôle et retouche 2,420,T_CTL

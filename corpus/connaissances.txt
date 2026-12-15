@@ -1,0 +1,244 @@
+# Corpus du mini-LLM : connaissances du projet Atelier IA (rédigé par l'équipe).
+# Format : paragraphes de faits séparés par une ligne vide ; un bloc "Q:" / "R:" = une paire question-réponse.
+
+Un ordre de fabrication est une commande interne à produire. Il porte une famille de produit, une quantité, une date de lancement, une échéance et une priorité (haute, normale ou basse).
+
+Une opération est une étape de la gamme d'un ordre de fabrication, par exemple la découpe ou le pliage. Chaque opération a une durée, un type de machine requis et un outillage requis.
+
+La gamme d'un ordre est la liste ordonnée de ses opérations. La précédence impose qu'une opération ne démarre qu'après la fin de l'opération précédente du même ordre.
+
+Le makespan est la durée totale du planning, du début de la première opération à la fin de la dernière. Plus il est court, plus l'atelier termine tôt.
+
+Le retard d'un ordre est l'écart entre sa date de fin réelle et son échéance. Le retard pondéré multiplie ce retard par le poids de la priorité : haute vaut 5, normale vaut 3 et basse vaut 1.
+
+L'objectif du solveur est de minimiser cent fois le retard pondéré plus le makespan. Les retards des ordres prioritaires sont donc pénalisés en premier.
+
+Q: Qu'est-ce qu'un ordre de fabrication ?
+R: Un ordre de fabrication est une commande interne à produire, avec une famille de produit, une quantité, une échéance et une priorité.
+
+Q: Qu'est-ce qu'une opération ?
+R: Une opération est une étape de la gamme d'un ordre, avec une durée, un type de machine et un outillage requis.
+
+Q: Que signifie la précédence ?
+R: La précédence impose qu'une opération démarre seulement après la fin de l'opération précédente du même ordre.
+
+Q: Qu'est-ce que le makespan ?
+R: Le makespan est la durée totale du planning, du début de la première opération à la fin de la dernière.
+
+Q: Comment est calculé le retard pondéré ?
+R: Le retard de chaque ordre est multiplié par le poids de sa priorité : haute 5, normale 3, basse 1.
+
+Q: Quel est l'objectif du solveur ?
+R: Minimiser cent fois le retard pondéré plus le makespan, ce qui pénalise d'abord les retards des ordres prioritaires.
+
+L'atelier fabrique des produits en tôle de trois familles : coffret industriel, armoire électrique et caisson machine. La gamme dépend de la famille : le coffret passe par la découpe, le pliage, le soudage et la peinture, l'armoire ajoute l'assemblage, et le caisson passe par la découpe, le pliage et l'assemblage.
+
+L'atelier compte six types de postes : découpe, pliage, soudage, peinture, assemblage, et contrôle et retouche. Le soudage et la peinture n'ont qu'une seule machine chacun, ce sont les goulots d'étranglement de l'atelier.
+
+Les opérateurs ont des qualifications différentes et travaillent de 8 heures à 16 heures. L'opérateur Rachid ne travaille que de 8 heures à midi. Une opération ne peut être confiée qu'à un opérateur qualifié pour ce type de machine.
+
+Chaque opération se déroule dans une seule journée ouvrée, du lundi au vendredi, entre 8 heures et la limite de disponibilité de la machine. Aucune opération ne chevauche une autre sur la même machine ou avec le même opérateur.
+
+Q: Quelles familles de produits fabrique l'atelier ?
+R: L'atelier fabrique des coffrets industriels, des armoires électriques et des caissons machine, tous en tôle.
+
+Q: Quels sont les types de postes de l'atelier ?
+R: Découpe, pliage, soudage, peinture, assemblage, et contrôle et retouche.
+
+Q: Où sont les goulots d'étranglement ?
+R: Le soudage et la peinture, qui n'ont chacun qu'une seule machine.
+
+Q: Qui peut effectuer une opération ?
+R: Seulement un opérateur qualifié pour le type de machine concerné et présent pendant son horaire de travail.
+
+Q: Quand une opération peut-elle être planifiée ?
+R: Du lundi au vendredi, dans une seule journée, entre 8 heures et la limite de disponibilité de la machine et de l'opérateur.
+
+Le temps de réglage est le délai nécessaire sur une machine quand on passe d'une famille de produit à une autre. Il dépend de la séquence : il vaut zéro si deux lots consécutifs sont de la même famille. Il occupe la machine mais pas d'opérateur dédié.
+
+Q: Qu'est-ce que le temps de réglage ?
+R: C'est le délai de changement de série sur une machine entre deux familles de produits différentes, nul si la famille est identique.
+
+Q: Pourquoi regrouper les mêmes familles ?
+R: Pour éviter les temps de réglage, qui occupent la machine sans produire.
+
+Le solveur CP-SAT d'OR-Tools est un solveur d'optimisation par contraintes. Il cherche les horaires, machines et opérateurs qui respectent toutes les contraintes en minimisant l'objectif. Son statut peut être OPTIMAL, FEASIBLE, INFEASIBLE ou UNKNOWN.
+
+Le statut OPTIMAL prouve qu'aucun meilleur planning n'existe pour le modèle donné. Le statut FEASIBLE signifie qu'un planning valide est trouvé sans preuve d'optimalité. Le statut UNKNOWN signifie que le temps imparti n'a permis ni de trouver de solution ni de prouver l'infaisabilité.
+
+L'heuristique d'ordonnancement place les ordres par échéance croissante, puis par priorité. Pour chaque opération, elle choisit la machine et l'opérateur qui permettent de finir le plus tôt. Elle est rapide et sert de solution de secours et de référence de comparaison pour CP-SAT.
+
+Q: Que fait le solveur CP-SAT ?
+R: Il cherche un planning respectant toutes les contraintes tout en minimisant l'objectif, en choisissant machines, opérateurs et horaires.
+
+Q: Que signifie le statut UNKNOWN ?
+R: Le solveur n'a trouvé ni solution ni preuve d'infaisabilité dans le temps imparti. Ce n'est ni faisable ni infaisable.
+
+Q: Que signifie le statut FEASIBLE ?
+R: Un planning valide a été trouvé, mais son optimalité n'est pas prouvée.
+
+Q: Que signifie le statut OPTIMAL ?
+R: Aucun meilleur planning n'existe pour ce modèle et ces contraintes.
+
+Q: Comment fonctionne l'heuristique d'ordonnancement ?
+R: Elle traite les ordres par échéance puis priorité et choisit pour chaque opération la machine et l'opérateur qui finissent le plus tôt.
+
+Q: À quoi sert l'heuristique si CP-SAT existe ?
+R: Elle donne une solution de secours quand CP-SAT ne trouve rien, et une référence pour mesurer le gain de CP-SAT.
+
+Le validateur indépendant relit les données et le planning exporté. Il ne fait pas confiance au statut du solveur. Il vérifie la couverture des opérations, les durées, les calendriers, les compétences, les précédences, les conflits, les pannes, les absences et les temps de réglage.
+
+Q: À quoi sert le validateur indépendant ?
+R: Il vérifie séparément du solveur que le planning respecte toutes les contraintes, sans se fier au statut annoncé par le solveur.
+
+Q: Que vérifie le validateur ?
+R: La couverture des opérations, les durées, les calendriers, les compétences, les précédences, les conflits de ressources, les pannes, les absences et les réglages.
+
+La replanification recalcule le planning quand un aléa survient : panne de machine, absence d'un opérateur ou commande urgente. Les opérations déjà commencées sont gelées : elles gardent leur machine, leur opérateur et leurs horaires. Seules les opérations futures peuvent bouger.
+
+Après une replanification, le système compare l'ancien et le nouveau planning. Chaque opération est marquée gelée, inchangée, déplacée ou nouvelle. L'explication indique les ordres dont le retard augmente.
+
+Une proposition de replanification n'est jamais appliquée automatiquement. Le chef d'atelier doit la valider. Les décisions sont enregistrées dans un journal d'audit.
+
+Q: Qu'est-ce que la replanification ?
+R: C'est le recalcul du planning après un aléa : panne, absence ou commande urgente, en conservant les opérations déjà commencées.
+
+Q: Que veut dire une opération gelée ?
+R: Une opération gelée a déjà commencé avant l'instant de replanification et garde exactement sa machine, son opérateur et ses horaires.
+
+Q: Quels aléas sont gérés ?
+R: Les pannes de machine, les absences d'opérateur et les commandes urgentes.
+
+Q: La replanification est-elle appliquée automatiquement ?
+R: Non. Elle est proposée, comparée à l'ancien planning, puis validée par le chef d'atelier avant d'être appliquée.
+
+Q: Comment le changement est-il expliqué ?
+R: Le système indique le nombre d'opérations gelées, déplacées et nouvelles, et les ordres dont le retard augmente.
+
+Le dataset du projet est Steel Plates Faults, publié par le centre de recherche Semeion de Rome et diffusé par UCI. Il est disponible sur Kaggle sous le nom Faulty Steel Plates, à l'adresse kaggle.com/datasets/uciml/faulty-steel-plates. Sa licence est Creative Commons Attribution 4.0.
+
+Le dataset contient 1941 plaques d'acier réelles décrites par 27 variables mesurées sur des images de plaques : géométrie des défauts, luminosité, épaisseur, type d'acier et indices de forme. Il n'a pas de valeurs manquantes.
+
+La cible est le type de défaut parmi sept : Pastry, Z_Scratch, K_Scatch, Stains, Dirtiness, Bumps et Other_Faults. Chaque plaque du fichier présente un défaut. Les classes sont déséquilibrées.
+
+Les données du dataset sont réelles et ne sont pas simulées. Les ordres de fabrication de l'atelier sont construits à partir de ces plaques réelles par des règles déterministes. Les machines et les opérateurs sont une configuration d'atelier.
+
+Q: Quel dataset utilise le projet ?
+R: Le projet utilise Steel Plates Faults, un dataset réel de plaques d'acier du centre Semeion, disponible sur Kaggle sous le nom Faulty Steel Plates.
+
+Q: Où trouver le dataset ?
+R: Sur Kaggle à l'adresse kaggle.com/datasets/uciml/faulty-steel-plates, et à l'origine sur le dépôt UCI, dataset numéro 198.
+
+Q: Quelle est la licence du dataset ?
+R: Creative Commons Attribution 4.0 International, qui autorise l'usage avec citation de la source.
+
+Q: Combien de plaques et de variables contient-il ?
+R: 1941 plaques réelles et 27 variables, sans valeur manquante.
+
+Q: Quelle est la cible à prédire ?
+R: Le type de défaut de la plaque parmi sept classes : Pastry, Z_Scratch, K_Scatch, Stains, Dirtiness, Bumps et Other_Faults.
+
+Q: Les données sont-elles synthétiques ?
+R: Non. Les plaques sont réelles. Seule la configuration de l'atelier, avec ses machines et ses opérateurs, est définie par l'équipe.
+
+Q: Comment sont construits les ordres de fabrication ?
+R: Chaque ordre regroupe des plaques réelles. La famille dépend de leur épaisseur et les durées dépendent de leur nombre et de leur surface.
+
+Le modèle de classification prédit le type de défaut d'une plaque à partir de ses 27 mesures. Quatre modèles sont comparés : un modèle naïf Dummy, la régression logistique, la forêt aléatoire et le gradient boosting. Le meilleur est choisi par validation croisée stratifiée sur l'apprentissage.
+
+Le protocole évite la fuite de données : séparation stratifiée apprentissage et test avant tout calcul, mise à l'échelle apprise dans le pipeline à chaque pli, jeu de test utilisé une seule fois. L'exactitude seule est trompeuse quand les classes sont déséquilibrées, on utilise donc le F1 macro et l'exactitude équilibrée.
+
+Le F1 macro est la moyenne des F1 de chaque classe, sans tenir compte de leur taille. La précision mesure la part des prédictions d'une classe qui sont correctes. Le rappel mesure la part des plaques d'une classe retrouvées.
+
+Le modèle s'abstient quand sa confiance est inférieure à un seuil. Le seuil est choisi sur les prédictions hors-pli de l'apprentissage, jamais sur le test. Une plaque pour laquelle le modèle s'abstient reçoit une inspection manuelle supplémentaire.
+
+Q: Que prédit le modèle ?
+R: Le type de défaut d'une plaque d'acier, à partir de ses 27 mesures.
+
+Q: Quels modèles sont comparés ?
+R: Un modèle naïf Dummy, la régression logistique, la forêt aléatoire et le gradient boosting.
+
+Q: Comment le meilleur modèle est-il choisi ?
+R: Par validation croisée stratifiée sur le jeu d'apprentissage uniquement, avec le F1 macro comme critère.
+
+Q: Comment évite-t-on la fuite de données ?
+R: En séparant apprentissage et test avant tout, en apprenant la mise à l'échelle dans le pipeline à chaque pli, et en n'utilisant le test qu'une fois.
+
+Q: Pourquoi utiliser le F1 macro ?
+R: Parce que les classes sont déséquilibrées : l'exactitude seule favorise les classes fréquentes, alors que le F1 macro traite chaque classe de la même façon.
+
+Q: Qu'est-ce que la précision ?
+R: La part des prédictions d'une classe qui sont réellement de cette classe.
+
+Q: Qu'est-ce que le rappel ?
+R: La part des plaques réellement d'une classe que le modèle retrouve.
+
+Q: Qu'est-ce que l'abstention ?
+R: Le modèle refuse de trancher quand sa confiance est sous le seuil, et la plaque reçoit une inspection manuelle.
+
+Q: Comment le seuil d'abstention est-il choisi ?
+R: Sur les prédictions hors-pli de l'apprentissage, jamais sur le jeu de test.
+
+La passerelle entre l'intelligence artificielle et l'ordonnancement fonctionne ainsi : le modèle prédit le défaut de chaque plaque d'un ordre, le type de défaut détermine l'action corrective et sa durée, puis une opération de contrôle et retouche est ajoutée à la fin de la gamme et planifiée par le solveur.
+
+Les actions correctives sont : ponçage pour les rayures Z_Scratch et K_Scatch, nettoyage pour les taches Stains, dégraissage pour la saleté Dirtiness, planage pour les bosses Bumps, contrôle visuel pour Pastry et inspection approfondie pour Other_Faults. Les durées de retouche sont des paramètres d'atelier, pas des mesures du dataset.
+
+Q: Comment l'intelligence artificielle influence-t-elle le planning ?
+R: Les défauts prédits déterminent la durée d'une opération de contrôle et retouche ajoutée à chaque ordre, que le solveur planifie ensuite.
+
+Q: Quelle action corrige les rayures ?
+R: Le ponçage localisé, pour les défauts Z_Scratch et K_Scatch.
+
+Q: Quelle action corrige les bosses ?
+R: Le planage, pour le défaut Bumps.
+
+Q: Les durées de retouche viennent-elles du dataset ?
+R: Non. Ce sont des paramètres d'atelier documentés, le dataset ne contient pas de durées.
+
+Le mini-LLM est un petit modèle de langage de type Transformer, construit et entraîné par l'équipe à partir d'une initialisation aléatoire. Il utilise un tokenizer BPE écrit par l'équipe, des plongements de tokens et de positions, des blocs d'attention causale et un entraînement par prédiction du token suivant.
+
+Le mini-LLM est un modèle pédagogique de quelques centaines de milliers de paramètres. Il n'est pas comparable à un grand modèle généraliste. Il peut se tromper ou inventer. Pour limiter les erreurs, il répond à partir de passages retrouvés dans les documents du projet, qui sont affichés comme sources.
+
+La recherche documentaire retrouve les passages les plus proches de la question avec TF-IDF. Ces passages sont donnés au mini-LLM comme contexte. Si aucun passage n'est pertinent, l'assistant répond qu'il ne sait pas.
+
+Q: Qu'est-ce que le mini-LLM ?
+R: Un petit Transformer construit et entraîné par l'équipe depuis une initialisation aléatoire, avec son propre tokenizer BPE.
+
+Q: Le mini-LLM est-il un modèle téléchargé ?
+R: Non. Il est entraîné par l'équipe sur un corpus rédigé pour le projet, sans modèle préentraîné ni service externe.
+
+Q: Quelles sont les limites du mini-LLM ?
+R: C'est un modèle pédagogique de petite taille, qui peut se tromper ou inventer. Il n'est pas comparable à un grand modèle généraliste.
+
+Q: Comment la fiabilité des réponses est-elle améliorée ?
+R: Le mini-LLM répond à partir de passages retrouvés dans les documents du projet, affichés comme sources.
+
+Q: Comment fonctionne la recherche documentaire ?
+R: Elle compare la question aux passages avec TF-IDF et donne les plus proches au mini-LLM comme contexte.
+
+Q: Que fait l'assistant sans source pertinente ?
+R: Il répond qu'il ne sait pas, plutôt que d'inventer une réponse.
+
+L'application comprend un backend FastAPI et un frontend React avec TypeScript. Les pages sont : tableau de bord, données, intelligence artificielle, planning, Gantt, replanification, assistant et rapports. Toutes les données affichées viennent de l'API.
+
+L'API est versionnée sous le préfixe v1. Les erreurs ont un format unique avec un code stable. Une clé d'API peut protéger les routes. Les actions de résolution, de replanification, de prédiction et de question à l'assistant sont journalisées dans un fichier d'audit.
+
+L'application se lance avec une seule commande Docker Compose. Les tests automatiques s'exécutent avec pytest, et l'intégration continue GitHub Actions les lance à chaque commit.
+
+Q: Quelle est la pile technique ?
+R: Un backend FastAPI en Python et un frontend React avec TypeScript.
+
+Q: Quelles pages propose l'interface ?
+R: Tableau de bord, données, intelligence artificielle, planning, Gantt, replanification, assistant et rapports.
+
+Q: Comment l'application se lance-t-elle ?
+R: Avec une seule commande Docker Compose.
+
+Q: Les actions sont-elles tracées ?
+R: Oui. Les résolutions, replanifications, prédictions et questions à l'assistant sont enregistrées dans un journal d'audit.
+
+Q: Comment l'API protège-t-elle ses routes ?
+R: Par une clé d'API envoyée dans l'en-tête X-API-Key, et un format d'erreur unique avec un code stable.
+
+Q: Comment les tests sont-ils lancés ?
+R: Avec pytest, automatiquement à chaque commit par l'intégration continue GitHub Actions.

@@ -1,0 +1,24 @@
+\section{Cahier des charges}\label{sec:cdc}
+\redacteur{\acompleter[nom]}
+
+\subsection{Fonctionnalités du MVP}
+\begin{table}[H]\centering
+\caption{Fonctionnalités livrées}\label{tab:mvp}
+\begin{tabularx}{\linewidth}{llXl}
+\toprule
+N° & Fonctionnalité & Ce que l'utilisateur obtient & Statut \\
+\midrule
+F1 & Classification des défauts & Type de défaut, confiance, abstention, action corrective pour une plaque réelle & Livrée \\
+F2 & Ordonnancement validé & Planning, indicateurs, validation indépendante, comparaison CP-SAT/heuristique & Livrée \\
+F3 & Replanification sur aléa & Proposition comparée, expliquée, validée par l'utilisateur & Livrée \\
+F4 & Assistant mini-LLM & Réponses citant leurs sources, refus sans source & Livrée \\
+F5 & Interface web & Tableau de bord, données, IA, planning, Gantt, replanification, assistant & Livrée \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Exigence liée à la taille de l'équipe}
+\acompleter[à adapter à la taille de l'équipe : composant supplémentaire (évaluation automatisée) ou second sous-système]
+
+\subsection{Hors périmètre et écarts avec la semaine 1}
+La version de la semaine~1 reposait sur des données synthétiques et des règles métier. Sur demande de l'enseignant, nous avons : (i) remplacé ces données par un jeu réel Kaggle/UCI ; (ii) ajouté une vraie partie d'IA (classification) reliée à l'ordonnancement ; (iii) remplacé l'assistant Ollama/Qwen par un mini-LLM créé par l'équipe ; (iv) remplacé l'interface Streamlit par une application React avec TypeScript. Hors périmètre : connexion à une vraie usine, gestion des droits utilisateurs fine, documents scannés.

@@ -1,0 +1,16 @@
+\section{Introduction}
+\redacteur{\acompleter[nom]}
+
+\subsection{Contexte et problème}
+Un responsable de production doit affecter chaque opération (découpe, pliage, soudage, peinture, assemblage, contrôle) à une machine et à un opérateur qualifié, en respectant les précédences, les calendriers, les temps de réglage et les échéances. Faite à la main, cette planification est longue, et chaque aléa (panne, absence, commande urgente) oblige à tout recalculer. Une planification invalide ou tardive provoque des retards et des conflits de ressources.
+
+La qualité des plaques d'acier ajoute une incertitude : les défauts détectés imposent des retouches dont la durée dépend de leur nature et qui occupent les mêmes ressources que la production.
+
+\subsection{Objectif}
+Fournir un outil d'aide à la décision qui produit un planning valide, l'adapte sur aléa en conservant les opérations déjà commencées, et intègre le type de défaut prédit par un modèle entraîné sur des données réelles, avec un assistant capable d'expliquer ses résultats en citant ses sources.
+
+\subsection{Utilisateurs cibles et scénario d'usage}
+Le chef d'atelier ouvre l'application, consulte les ordres et les défauts prédits, calcule le planning, vérifie le diagramme de Gantt, déclare une panne, une absence ou une commande urgente, examine la proposition de replanification (opérations déplacées, ordres en retard), puis la valide ou la rejette. Il interroge l'assistant pour comprendre une notion ou un résultat.
+
+\subsection{Plan du rapport}
+Le rapport présente le cahier des charges (section~\ref{sec:cdc}), les données, l'architecture, l'implémentation, la qualité logicielle, l'évaluation, la sécurité, la gestion de projet, puis la conclusion.

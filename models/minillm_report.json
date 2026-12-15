@@ -1,0 +1,281 @@
+{
+  "trained_at": "2026-12-15T00:06:50.770193+00:00",
+  "seconds": 4468.0,
+  "device": "cpu",
+  "parameters": 915712,
+  "config": {
+    "vocab_size": 700,
+    "block_size": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 128,
+    "dropout": 0.1
+  },
+  "steps": 2500,
+  "batch": 32,
+  "learning_rate": 0.003,
+  "tokenizer_vocab": 700,
+  "corpus": {
+    "passages": 114,
+    "qa_pairs_train": 46,
+    "qa_pairs_heldout": 12,
+    "samples": 344,
+    "chars": 121982
+  },
+  "tokens_total": 44659,
+  "tokens_train": 41086,
+  "tokens_val": 3573,
+  "history": [
+    {
+      "step": 0,
+      "train_loss": 6.5759,
+      "val_loss": 6.5626
+    },
+    {
+      "step": 100,
+      "train_loss": 2.4083,
+      "val_loss": 2.4604
+    },
+    {
+      "step": 200,
+      "train_loss": 0.6604,
+      "val_loss": 0.6118
+    },
+    {
+      "step": 300,
+      "train_loss": 0.3379,
+      "val_loss": 0.3902
+    },
+    {
+      "step": 400,
+      "train_loss": 0.2285,
+      "val_loss": 0.4043
+    },
+    {
+      "step": 500,
+      "train_loss": 0.1842,
+      "val_loss": 0.42
+    },
+    {
+      "step": 600,
+      "train_loss": 0.1956,
+      "val_loss": 0.4087
+    },
+    {
+      "step": 700,
+      "train_loss": 0.1335,
+      "val_loss": 0.4065
+    },
+    {
+      "step": 800,
+      "train_loss": 0.1357,
+      "val_loss": 0.3446
+    },
+    {
+      "step": 900,
+      "train_loss": 0.1217,
+      "val_loss": 0.4504
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.1166,
+      "val_loss": 0.4888
+    },
+    {
+      "step": 1100,
+      "train_loss": 0.0999,
+      "val_loss": 0.5083
+    },
+    {
+      "step": 1200,
+      "train_loss": 0.1079,
+      "val_loss": 0.4959
+    },
+    {
+      "step": 1300,
+      "train_loss": 0.0735,
+      "val_loss": 0.4672
+    },
+    {
+      "step": 1400,
+      "train_loss": 0.0869,
+      "val_loss": 0.4374
+    },
+    {
+      "step": 1500,
+      "train_loss": 0.0679,
+      "val_loss": 0.5501
+    },
+    {
+      "step": 1600,
+      "train_loss": 0.0685,
+      "val_loss": 0.4579
+    },
+    {
+      "step": 1700,
+      "train_loss": 0.0617,
+      "val_loss": 0.3956
+    },
+    {
+      "step": 1800,
+      "train_loss": 0.0508,
+      "val_loss": 0.4664
+    },
+    {
+      "step": 1900,
+      "train_loss": 0.056,
+      "val_loss": 0.4904
+    },
+    {
+      "step": 2000,
+      "train_loss": 0.0462,
+      "val_loss": 0.4952
+    },
+    {
+      "step": 2100,
+      "train_loss": 0.0482,
+      "val_loss": 0.5509
+    },
+    {
+      "step": 2200,
+      "train_loss": 0.0429,
+      "val_loss": 0.5279
+    },
+    {
+      "step": 2300,
+      "train_loss": 0.0504,
+      "val_loss": 0.5137
+    },
+    {
+      "step": 2400,
+      "train_loss": 0.0438,
+      "val_loss": 0.4908
+    },
+    {
+      "step": 2499,
+      "train_loss": 0.0472,
+      "val_loss": 0.434
+    }
+  ],
+  "final_val_loss": 0.434,
+  "val_perplexity": 1.54,
+  "pretrained": false,
+  "note": "Modèle pédagogique entraîné depuis zéro sur le corpus du projet.",
+  "heldout_eval": {
+    "n": 12,
+    "token_f1": 0.094,
+    "grounding": 0.542,
+    "cases": [
+      {
+        "question": "Qu'est-ce qu'un ordre de fabrication ?",
+        "reference": "Un ordre de fabrication est une commande interne à produire, avec une famille de produit, une quantité, une échéance et une priorité.",
+        "answer": "Chaque opération a une étape de la gamme d'un ordre, un type de machine et un outillage requis.",
+        "token_f1": 0.1,
+        "grounding": 1.0,
+        "context_found": true
+      },
+      {
+        "question": "Quel est l'objectif du solveur ?",
+        "reference": "Minimiser cent fois le retard pondéré plus le makespan, ce qui pénalise d'abord les retards des ordres prioritaires.",
+        "answer": "Il vérifie séparément du solveur que le planning respecte toutes les contraintes, sans se fier au statut annoncé par le solveur.",
+        "token_f1": 0.0,
+        "grounding": 0.36,
+        "context_found": true
+      },
+      {
+        "question": "Quand une opération peut-elle être planifiée ?",
+        "reference": "Du lundi au vendredi, dans une seule journée, entre 8 heures et la limite de disponibilité de la machine et de l'opérateur.",
+        "answer": "Seulement un opérateur qualifié pour le type de machine concerné et présent pendant son horaire de travail.",
+        "token_f1": 0.182,
+        "grounding": 0.55,
+        "context_found": true
+      },
+      {
+        "question": "Que signifie le statut FEASIBLE ?",
+        "reference": "Un planning valide a été trouvé, mais son optimalité n'est pas prouvée.",
+        "answer": "Aucun planning valide est trouvé sans preuve d'optimalité. Le statut UNKNOWN signifie que le temps imparti n'a permis ni de trouver de solution ni de prouver l'infaisabilité.",
+        "token_f1": 0.348,
+        "grounding": 1.0,
+        "context_found": true
+      },
+      {
+        "question": "Que vérifie le validateur ?",
+        "reference": "La couverture des opérations, les durées, les calendriers, les compétences, les précédences, les conflits de ressources, les pannes, les absences et les réglages.",
+        "answer": "Il vérifie séparément du solveur que le planning respecte toutes les contraintes, sans se fier au statut annoncé par le solveur.",
+        "token_f1": 0.0,
+        "grounding": 1.0,
+        "context_found": true
+      },
+      {
+        "question": "Comment le changement est-il expliqué ?",
+        "reference": "Le système indique le nombre d'opérations gelées, déplacées et nouvelles, et les ordres dont le retard augmente.",
+        "answer": "Le retard de chaque ordre est multiplié par le poids de sa priorité : haute 5, normale 3, basse 1.",
+        "token_f1": 0.1,
+        "grounding": 0.0,
+        "context_found": true
+      },
+      {
+        "question": "Quelle est la cible à prédire ?",
+        "reference": "Le type de défaut de la plaque parmi sept classes : Pastry, Z_Scratch, K_Scatch, Stains, Dirtiness, Bumps et Other_Faults.",
+        "answer": "Pastry, .",
+        "token_f1": 0.133,
+        "grounding": 1.0,
+        "context_found": true
+      },
+      {
+        "question": "Comment le meilleur modèle est-il choisi ?",
+        "reference": "Par validation croisée stratifiée sur le jeu d'apprentissage uniquement, avec le F1 macro comme critère.",
+        "answer": "Sur les prédictions hors-pli de l'apprentissage, jamais sur le jeu de test.\n\nLe makespan est la durée totale du planning, du début de la première opération à la fin de la dernière. Plus il est court, plus l'atelier termine tôt.",
+        "token_f1": 0.074,
+        "grounding": 0.12,
+        "context_found": true
+      },
+      {
+        "question": "Qu'est-ce que l'abstention ?",
+        "reference": "Le modèle refuse de trancher quand sa confiance est sous le seuil, et la plaque reçoit une inspection manuelle.",
+        "answer": "Avec une seule commande Docker Compose.\n\nLe retard d'un ordre est l'écart entre sa date de fin réelle et son échéance. Le retard pondéré multiplie ce retard par le poids de la priorité : haute vaut 5, normale vaut 3 et basse vaut 1.",
+        "token_f1": 0.0,
+        "grounding": 0.0,
+        "context_found": true
+      },
+      {
+        "question": "Les durées de retouche viennent-elles du dataset ?",
+        "reference": "Non. Ce sont des paramètres d'atelier documentés, le dataset ne contient pas de durées.",
+        "answer": "Il vérifie s'atelier, avec ses 27 variables mesurées sur des images de plaques : géométrie des défauts, luminosité, épaisseur, type d'acier et indices de forme.",
+        "token_f1": 0.091,
+        "grounding": 0.07,
+        "context_found": true
+      },
+      {
+        "question": "Comment fonctionne la recherche documentaire ?",
+        "reference": "Elle compare la question aux passages avec TF-IDF et donne les plus proches au mini-LLM comme contexte.",
+        "answer": "Il répond qu'il ne sait pas, plutôt que d'inventer une réponse.",
+        "token_f1": 0.0,
+        "grounding": 0.4,
+        "context_found": true
+      },
+      {
+        "question": "Les actions sont-elles tracées ?",
+        "reference": "Oui. Les résolutions, replanifications, prédictions et questions à l'assistant sont enregistrées dans un journal d'audit.",
+        "answer": "Non. Les plaques sont réelles. Seule la configuration de l'atelier, avec ses machines et ses opérateurs, est définie par l'équipe.",
+        "token_f1": 0.095,
+        "grounding": 1.0,
+        "context_found": true
+      }
+    ]
+  },
+  "samples": [
+    {
+      "question": "Qu'est-ce que le makespan ?",
+      "answer": "Le makespan est la durée totale du planning, du début de la première opération à la fin de la dernière.",
+      "prompt_tokens": 22,
+      "generated_tokens": 110
+    },
+    {
+      "question": "Que fait la replanification ?",
+      "answer": "C'est le recalcul du planning après un aléa : panne, absence ou commande urgente, en conservant les opérations déjà commencées.\n\nQuelle est la pile technique ? Un backend FastAPI en Python et un frontend React avec TypeScript.\n\nL'atelier compte six t",
+      "prompt_tokens": 15,
+      "generated_tokens": 110
+    }
+  ]
+}

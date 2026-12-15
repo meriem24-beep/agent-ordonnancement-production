@@ -1,0 +1,27 @@
+\section{Sécurité, risques et éthique}
+\redacteur{\acompleter[nom]}
+
+\begin{table}[H]\centering
+\caption{Risques et parades}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Risque & Parade \\
+\midrule
+Accès non autorisé & Clé d'API comparée à temps constant, jamais renvoyée ni journalisée \\
+Replanification risquée & Proposition expliquée, validation humaine, refus si le validateur indépendant échoue \\
+Planning invalide & Validation indépendante de chaque planning \\
+Entrées invalides & Schémas typés, bornes de taille, format d'erreur unique \\
+Hallucination & Réponses ancrées sur des sources citées, refus sans source, indicateur d'appui \\
+Modèle sérialisé piégé & Chargement des seuls fichiers produits localement ; \texttt{weights\_only=True} pour PyTorch \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Garde-fous sur les actions de l'agent}
+L'assistant ne décide d'aucune affectation. Les actions de résolution, de replanification, de prédiction et de question sont enregistrées dans un journal d'audit (actions, tailles, statuts, sans valeurs saisies ni clés). Toute replanification exige une validation explicite.
+
+\subsection{Gestion des secrets et des données personnelles}
+Les clés sont fournies par variables d'environnement (\texttt{.env} ignoré par Git). Le jeu de données ne contient aucune donnée personnelle ; sa licence autorise l'usage avec citation.
+
+\subsection{Limites et usages à éviter}
+Le modèle classe des défauts de plaques mesurées par un système d'inspection précis ; il n'est pas validé pour d'autres lignes. Les durées de retouche et la configuration de l'atelier sont des hypothèses. Le mini-LLM est pédagogique : ses réponses doivent être vérifiées dans les sources citées.

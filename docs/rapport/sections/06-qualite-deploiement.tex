@@ -1,0 +1,17 @@
+\section{Qualité logicielle et déploiement}
+\redacteur{\acompleter[nom]}
+
+\subsection{Tests}
+La suite \texttt{pytest} couvre l'ordonnancement (plannings acceptés par le validateur indépendant, absence de chevauchement, gel lors de la replanification pour les trois types d'aléas, refus des événements invalides), la passerelle qualité, le pipeline ML (artefacts, contrat de prédiction, entrées invalides, refus de fabriquer des données), le mini-LLM (tokenizer, corpus, questions écartées, recherche, assistant sans modèle) et l'API (clé, format d'erreur, flux proposition-validation). Couverture mesurée : \acompleter[résultat de pytest --cov=atelier]. Les tableaux utilisés par les tests sont des fixtures de test, jamais le jeu de données du projet.
+
+\subsection{Intégration continue}
+GitHub Actions (\texttt{.github/workflows/ci.yml}) exécute \texttt{ruff}, \texttt{pytest} avec couverture, la compilation du frontend et la construction de l'image Docker. Dernière exécution : \acompleter[lien]
+
+\subsection{Conteneurisation et lancement}
+\begin{lstlisting}[language=bash]
+docker compose up --build
+\end{lstlisting}
+Le conteneur télécharge le dataset réel, entraîne le classifieur et le mini-LLM au premier démarrage, puis sert l'application sur le port 8000. Les dépendances sont figées (\texttt{requirements.txt}, \texttt{requirements-llm.txt}).
+
+\subsection{Suivi des expériences et des données}
+MLflow et DVC ne sont pas utilisés : les expériences sont consignées dans \texttt{models/ml\_metrics.json} et \texttt{models/minillm\_report.json} (graine, protocole, comparaison des modèles, versions des bibliothèques), et le dataset est identifié par son URL et son empreinte SHA-256 dans \texttt{data/raw/SOURCE.json}.

@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; node [shape=box, style="rounded,filled", fillcolor="#eef3ff", color="#1f5eff", fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=9, color="#475467"];
+  K [label="Kaggle / UCI\nSteel Plates Faults\n(données réelles)", shape=cylinder, fillcolor="#e6f6ec", color="#14a05a"];
+  RAW [label="data/raw/faults.csv"];
+  ML [label="Entraînement ML\n4 modèles, CV,\ntest utilisé une fois"];
+  MODEL [label="Classifieur\n+ métriques", shape=cylinder];
+  PLANT [label="Configuration d'atelier\n(machines, opérateurs)"];
+  SCN [label="Scénario\nordres dérivés\ndes plaques réelles"];
+  Q [label="Passerelle qualité\ncontrôle et retouche"];
+  SOLVE [label="Ordonnancement\nCP-SAT / heuristique"];
+  VAL [label="Validateur\nindépendant", fillcolor="#fff4e0", color="#d98a00"];
+  API [label="API FastAPI /api/v1\n(clé, audit, erreurs)", fillcolor="#dbe6ff"];
+  UI [label="Frontend\nReact + TypeScript", fillcolor="#dbe6ff"];
+  REPLAN [label="Replanification\n(gel des opérations\ncommencées)"];
+  CORPUS [label="Corpus du projet"];
+  RAG [label="Recherche TF-IDF"];
+  LLM [label="Mini-LLM\n+ tokenizer BPE", shape=cylinder, fillcolor="#f3e8ff", color="#7a3dd8"];
+  AUDIT [label="Journal d'audit", shape=cylinder];
+  K -> RAW [label="download_data.py"]; RAW -> ML; ML -> MODEL; RAW -> SCN; PLANT -> SCN;
+  MODEL -> Q [label="défauts prédits"]; SCN -> Q; Q -> SOLVE; SOLVE -> VAL; VAL -> API;
+  CORPUS -> RAG; CORPUS -> LLM [label="entraînement"]; RAG -> LLM [label="passages"]; LLM -> API;
+  API -> UI; UI -> REPLAN [label="aléa"]; REPLAN -> VAL; API -> AUDIT;
+}

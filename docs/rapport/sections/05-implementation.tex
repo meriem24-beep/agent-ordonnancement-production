@@ -1,0 +1,33 @@
+\section{Implémentation}
+\redacteur{\acompleter[nom]}
+
+\subsection{Organisation du dépôt}
+\texttt{atelier/ml} (données, entraînement, inférence), \texttt{atelier/scheduling} (scénario, heuristique, CP-SAT, replanification, validateur), \texttt{atelier/llm} (tokenizer, modèle, entraînement, assistant), \texttt{atelier/api} (API), \texttt{frontend} (React/TypeScript), \texttt{corpus}, \texttt{tests}, \texttt{docs}.
+
+\subsection{API}
+\begin{table}[H]\centering
+\caption{Points d'entrée principaux (préfixe \texttt{/api/v1})}
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+Méthode & Route & Rôle \\
+\midrule
+POST & \texttt{/ml/predict} & Type de défaut, confiance, abstention, facteurs \\
+POST & \texttt{/schedule/solve} & Résolution (heuristique, CP-SAT ou comparaison) et validation \\
+POST & \texttt{/replan/propose} & Proposition de replanification expliquée \\
+POST & \texttt{/replan/\{id\}/approve} & Application après validation (refusée si la validation échoue) \\
+POST & \texttt{/assistant/ask} & Réponse du mini-LLM avec sources \\
+GET & \texttt{/audit} & Journal des actions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Les erreurs suivent un format unique \texttt{\{error:\{code,message\}\}} avec un code stable.
+
+\subsection{Extraits significatifs}
+Le gel des opérations lors de la replanification et le contrôle indépendant de ce gel sont décisifs pour la fiabilité :
+\begin{lstlisting}[language=Python,caption={Gel des opérations commencées (atelier/scheduling/replan.py)}]
+frozen = baseline[starts < replan_at].copy()
+new_scn, label = _add_event(scn, event, replan_at, frozen)
+new_schedule = run_heuristic(new_scn, frozen=frozen,
+                             not_before=replan_at)
+\end{lstlisting}
+Le seuil d'abstention est choisi sur les prédictions hors-pli de l'apprentissage, jamais sur le test (\texttt{choose\_threshold} dans \texttt{atelier/ml/train.py}).

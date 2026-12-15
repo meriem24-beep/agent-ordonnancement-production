@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LLM_STEPS: ${LLM_STEPS:-2500}
+    volumes:
+      - ./data/raw:/app/data/raw      # dataset réel téléchargé (hors Git)
+      - ./models:/app/models          # classifieur et mini-LLM entraînés
+      - ./logs:/app/logs              # journal d'audit
+    restart: unless-stopped

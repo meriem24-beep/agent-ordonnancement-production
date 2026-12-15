@@ -1,0 +1,23 @@
+\section{Installation et reproduction}
+\begin{lstlisting}[language=bash]
+git clone <depot> && cd <depot>
+cp .env.example .env            # facultatif
+docker compose up --build       # puis http://localhost:8000
+\end{lstlisting}
+Sans Docker : \texttt{./run.sh} (Linux/macOS) ou \texttt{.\textbackslash run.ps1} (Windows). Si le téléchargement automatique échoue, placer \texttt{faults.csv} (page Kaggle \texttt{uciml/faulty-steel-plates}) dans \texttt{data/raw/}. Après l'entraînement : \texttt{python scripts/make\_reports.py} régénère \texttt{resultats.tex} et \texttt{docs/ML\_REPORT.md}.
+
+\section{Prompts}
+Format du prompt de l'assistant (identique à l'entraînement) :
+\begin{lstlisting}
+Contexte :
+- <passage 1>
+- <passage 2>
+Question : <question>
+Réponse :
+\end{lstlisting}
+
+\section{Extrait du jeu de test}
+Les questions inédites du mini-LLM et les réponses obtenues sont enregistrées dans \texttt{models/minillm\_report.json} (\texttt{heldout\_eval.cases}). Le jeu de test du classifieur est la partie de 20\,\% du fichier réel, reproductible avec la graine 42.
+
+\section{Déclaration d'utilisation d'outils d'IA générative}
+Un assistant d'IA conversationnel (Claude, Anthropic) a été utilisé pour concevoir et écrire une partie du code (classifieur, ordonnanceur heuristique, mini-LLM, API, frontend), de la documentation et de ce rapport. Chaque partie a été relue, exécutée et vérifiée par des tests automatiques et par le validateur indépendant ; les résultats chiffrés proviennent exclusivement des fichiers de mesures générés par l'exécution. \acompleter[l'équipe confirme et précise sa propre utilisation]

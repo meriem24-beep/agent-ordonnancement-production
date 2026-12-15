@@ -1,0 +1,537 @@
+{
+  "trained_at": "2026-12-14T22:52:18.348984+00:00",
+  "seconds": 85.4,
+  "dataset": {
+    "name": "Steel Plates Faults (Faulty Steel Plates)",
+    "kaggle_url": "https://www.kaggle.com/datasets/uciml/faulty-steel-plates",
+    "uci_url": "https://archive.ics.uci.edu/dataset/198/steel+plates+faults",
+    "doi": "https://doi.org/10.24432/C5J88N",
+    "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+    "authors": "M. Buscema, S. Terzi, W. Tastle (Semeion, Research Center of Sciences of Communication, Rome)"
+  },
+  "data_info": {
+    "source_url": "https://www.kaggle.com/datasets/uciml/faulty-steel-plates",
+    "kaggle_url": "https://www.kaggle.com/datasets/uciml/faulty-steel-plates",
+    "uci_url": "https://archive.ics.uci.edu/dataset/198/steel+plates+faults",
+    "doi": "https://doi.org/10.24432/C5J88N",
+    "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+    "downloaded_at": "2026-12-14T22:50:51.542781+00:00",
+    "sha256": "315b45ecd2b7ab441335dc83efa0daed49eb97e6eee59f9612b4b7a1048aeb03",
+    "file": "faults.csv"
+  },
+  "quality": {
+    "rows": 1941,
+    "columns": 27,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "constant_features": [],
+    "dropped_rows_multiple_or_no_label": 0,
+    "class_distribution": {
+      "Other_Faults": 673,
+      "Bumps": 402,
+      "K_Scatch": 391,
+      "Z_Scratch": 190,
+      "Pastry": 158,
+      "Stains": 72,
+      "Dirtiness": 55
+    },
+    "imbalance_ratio": 12.24
+  },
+  "protocol": {
+    "seed": 42,
+    "test_size": 0.2,
+    "stratified": true,
+    "cv_splits": 5,
+    "n_train": 1552,
+    "n_test": 389,
+    "leakage_control": "mise à l'échelle dans le Pipeline ; test utilisé une seule fois ; seuil choisi hors-pli sur l'apprentissage"
+  },
+  "comparison": [
+    {
+      "model": "dummy_most_frequent",
+      "cv_f1_macro": 0.07354718746711549,
+      "cv_f1_macro_std": 0.00020191708670778703,
+      "cv_balanced_accuracy": 0.14285714285714285,
+      "cv_accuracy": 0.34664868789544656
+    },
+    {
+      "model": "logistic_regression",
+      "cv_f1_macro": 0.6682583879277235,
+      "cv_f1_macro_std": 0.006629844705514377,
+      "cv_balanced_accuracy": 0.766603836340566,
+      "cv_accuracy": 0.6643107561456281
+    },
+    {
+      "model": "random_forest",
+      "cv_f1_macro": 0.7931395844365376,
+      "cv_f1_macro_std": 0.027608149906348155,
+      "cv_balanced_accuracy": 0.7718000015930859,
+      "cv_accuracy": 0.7783383466445389
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "cv_f1_macro": 0.8051643008824241,
+      "cv_f1_macro_std": 0.021885777925637968,
+      "cv_balanced_accuracy": 0.8033567991622711,
+      "cv_accuracy": 0.780288351830723
+    }
+  ],
+  "best_model": "hist_gradient_boosting",
+  "test": {
+    "n_test": 389,
+    "accuracy": 0.8149100257069408,
+    "balanced_accuracy": 0.8333958218983282,
+    "f1_macro": 0.8272689629211368,
+    "f1_weighted": 0.8158758092993033,
+    "baseline_dummy_f1_macro": 0.07360959651035988,
+    "baseline_dummy_accuracy": 0.34704370179948585,
+    "per_class": {
+      "Bumps": {
+        "precision": 0.7671232876712328,
+        "recall": 0.691358024691358,
+        "f1-score": 0.7272727272727273,
+        "support": 81.0
+      },
+      "Dirtiness": {
+        "precision": 0.8333333333333334,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.8695652173913043,
+        "support": 11.0
+      },
+      "K_Scatch": {
+        "precision": 0.9736842105263158,
+        "recall": 0.9487179487179487,
+        "f1-score": 0.961038961038961,
+        "support": 78.0
+      },
+      "Other_Faults": {
+        "precision": 0.7642857142857142,
+        "recall": 0.7925925925925926,
+        "f1-score": 0.7781818181818182,
+        "support": 135.0
+      },
+      "Pastry": {
+        "precision": 0.5945945945945946,
+        "recall": 0.6875,
+        "f1-score": 0.6376811594202898,
+        "support": 32.0
+      },
+      "Stains": {
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.8571428571428571,
+        "support": 14.0
+      },
+      "Z_Scratch": {
+        "precision": 0.972972972972973,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.96,
+        "support": 38.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        56,
+        2,
+        0,
+        19,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        74,
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        14,
+        0,
+        1,
+        107,
+        11,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        8,
+        22,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        36
+      ]
+    ],
+    "labels": [
+      "Bumps",
+      "Dirtiness",
+      "K_Scatch",
+      "Other_Faults",
+      "Pastry",
+      "Stains",
+      "Z_Scratch"
+    ],
+    "abstention": {
+      "threshold": 0.9,
+      "coverage": 0.8508997429305912,
+      "accuracy_retained": 0.8580060422960725,
+      "n_abstained": 58
+    }
+  },
+  "abstention_selection": {
+    "threshold": 0.9,
+    "target_accuracy": 0.85,
+    "table": [
+      {
+        "threshold": 0.3,
+        "coverage": 1.0,
+        "accuracy_retained": 0.7802835051546392
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 1.0,
+        "accuracy_retained": 0.7802835051546392
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.9993556701030928,
+        "accuracy_retained": 0.7801418439716312
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.9974226804123711,
+        "accuracy_retained": 0.7803617571059431
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.9890463917525774,
+        "accuracy_retained": 0.7850162866449512
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.9684278350515464,
+        "accuracy_retained": 0.7957418496340652
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.9510309278350515,
+        "accuracy_retained": 0.8055555555555556
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.9349226804123711,
+        "accuracy_retained": 0.8139214334941419
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.9233247422680413,
+        "accuracy_retained": 0.8185624563852059
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.9130154639175257,
+        "accuracy_retained": 0.821453775582216
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.8904639175257731,
+        "accuracy_retained": 0.8364688856729378
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.8614690721649485,
+        "accuracy_retained": 0.8489154824233358
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.8298969072164949,
+        "accuracy_retained": 0.8625776397515528
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.782860824742268,
+        "accuracy_retained": 0.8823045267489712
+      }
+    ],
+    "rule": "plus petit seuil dont l'exactitude hors-pli (apprentissage) atteint la cible avec ≥ 50 % de couverture ; 0,60 par défaut si la cible est inatteignable"
+  },
+  "feature_importance": [
+    {
+      "feature": "Length_of_Conveyer",
+      "importance": 0.11717296822314101,
+      "std": 0.019211771314521717
+    },
+    {
+      "feature": "Steel_Plate_Thickness",
+      "importance": 0.11509120255726064,
+      "std": 0.0147888479269707
+    },
+    {
+      "feature": "TypeOfSteel_A300",
+      "importance": 0.05376391265146195,
+      "std": 0.010958322048710242
+    },
+    {
+      "feature": "Edges_Y_Index",
+      "importance": 0.028003788473391168,
+      "std": 0.01063377364758208
+    },
+    {
+      "feature": "Orientation_Index",
+      "importance": 0.023958097129750233,
+      "std": 0.00960624717164503
+    },
+    {
+      "feature": "Minimum_of_Luminosity",
+      "importance": 0.02154020383374672,
+      "std": 0.009887252867948927
+    },
+    {
+      "feature": "Empty_Index",
+      "importance": 0.017375968729586532,
+      "std": 0.0060597360950086715
+    },
+    {
+      "feature": "Edges_Index",
+      "importance": 0.01616927946565113,
+      "std": 0.007739236816527499
+    },
+    {
+      "feature": "Y_Minimum",
+      "importance": 0.016031610601567447,
+      "std": 0.008058485998016807
+    },
+    {
+      "feature": "X_Perimeter",
+      "importance": 0.01578263351735364,
+      "std": 0.008295582023228226
+    },
+    {
+      "feature": "Sum_of_Luminosity",
+      "importance": 0.014814743391172124,
+      "std": 0.0031365692713523348
+    },
+    {
+      "feature": "Edges_X_Index",
+      "importance": 0.01468521285243074,
+      "std": 0.004613806976085852
+    },
+    {
+      "feature": "X_Minimum",
+      "importance": 0.012858279759447765,
+      "std": 0.006637493522399353
+    },
+    {
+      "feature": "Square_Index",
+      "importance": 0.01267464309743016,
+      "std": 0.00743987771520374
+    },
+    {
+      "feature": "Maximum_of_Luminosity",
+      "importance": 0.011854068015458963,
+      "std": 0.00822284253463522
+    }
+  ],
+  "feature_stats": {
+    "X_Minimum": {
+      "median": 405.5,
+      "std": 515.2177389128617,
+      "min": 0.0,
+      "max": 1705.0
+    },
+    "X_Maximum": {
+      "median": 445.0,
+      "std": 492.28042786074906,
+      "min": 4.0,
+      "max": 1713.0
+    },
+    "Y_Minimum": {
+      "median": 1188619.0,
+      "std": 1811260.0185241993,
+      "min": 6712.0,
+      "max": 12987661.0
+    },
+    "Y_Maximum": {
+      "median": 1188705.5,
+      "std": 1811258.4190303513,
+      "min": 6724.0,
+      "max": 12987692.0
+    },
+    "Pixels_Areas": {
+      "median": 170.5,
+      "std": 4007.8557963075395,
+      "min": 2.0,
+      "max": 37334.0
+    },
+    "X_Perimeter": {
+      "median": 26.5,
+      "std": 192.13003488352118,
+      "min": 2.0,
+      "max": 1275.0
+    },
+    "Y_Perimeter": {
+      "median": 25.0,
+      "std": 119.20237752089051,
+      "min": 1.0,
+      "max": 903.0
+    },
+    "Sum_of_Luminosity": {
+      "median": 19125.0,
+      "std": 459112.7241997451,
+      "min": 250.0,
+      "max": 3918209.0
+    },
+    "Minimum_of_Luminosity": {
+      "median": 90.0,
+      "std": 32.45648711946578,
+      "min": 0.0,
+      "max": 203.0
+    },
+    "Maximum_of_Luminosity": {
+      "median": 127.0,
+      "std": 18.97977892913668,
+      "min": 37.0,
+      "max": 253.0
+    },
+    "Length_of_Conveyer": {
+      "median": 1364.0,
+      "std": 143.96649851834863,
+      "min": 1227.0,
+      "max": 1794.0
+    },
+    "TypeOfSteel_A300": {
+      "median": 0.0,
+      "std": 0.4900821482915078,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "TypeOfSteel_A400": {
+      "median": 1.0,
+      "std": 0.4900821482915078,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "Steel_Plate_Thickness": {
+      "median": 69.0,
+      "std": 54.58797634743488,
+      "min": 40.0,
+      "max": 300.0
+    },
+    "Edges_Index": {
+      "median": 0.23225,
+      "std": 0.299926703941496,
+      "min": 0.0,
+      "max": 0.9952
+    },
+    "Empty_Index": {
+      "median": 0.41385,
+      "std": 0.13639750709802037,
+      "min": 0.0,
+      "max": 0.9275
+    },
+    "Square_Index": {
+      "median": 0.5594,
+      "std": 0.26969123097804265,
+      "min": 0.009,
+      "max": 1.0
+    },
+    "Outside_X_Index": {
+      "median": 0.01,
+      "std": 0.060047456990820695,
+      "min": 0.0015,
+      "max": 0.8759
+    },
+    "Edges_X_Index": {
+      "median": 0.6364,
+      "std": 0.2424891908922374,
+      "min": 0.0645,
+      "max": 1.0
+    },
+    "Edges_Y_Index": {
+      "median": 0.9469000000000001,
+      "std": 0.23560485994346614,
+      "min": 0.0484,
+      "max": 1.0
+    },
+    "Outside_Global_Index": {
+      "median": 1.0,
+      "std": 0.4822790919114833,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "LogOfAreas": {
+      "median": 2.2317,
+      "std": 0.7925811759583713,
+      "min": 0.301,
+      "max": 4.5721
+    },
+    "Log_X_Index": {
+      "median": 1.1761,
+      "std": 0.48583759069189225,
+      "min": 0.301,
+      "max": 3.0741
+    },
+    "Log_Y_Index": {
+      "median": 1.3222,
+      "std": 0.4497391063422824,
+      "min": 0.0,
+      "max": 2.776
+    },
+    "Orientation_Index": {
+      "median": 0.09965,
+      "std": 0.49940627796387316,
+      "min": -0.991,
+      "max": 0.9607
+    },
+    "Luminosity_Index": {
+      "median": -0.1333,
+      "std": 0.15196919038797801,
+      "min": -0.9989,
+      "max": 0.6421
+    },
+    "SigmoidOfAreas": {
+      "median": 0.5063,
+      "std": 0.33806698765358395,
+      "min": 0.119,
+      "max": 1.0
+    }
+  },
+  "environment": {
+    "python": "3.11.18",
+    "scikit_learn": "1.5.2",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3"
+  }
+}

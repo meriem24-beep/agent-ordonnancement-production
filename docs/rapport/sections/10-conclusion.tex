@@ -1,0 +1,11 @@
+\section{Conclusion et perspectives}
+\redacteur{\acompleter[nom]}
+
+\subsection{Bilan}
+L'objectif est atteint : un planning toujours contrôlé par un validateur indépendant, une replanification validée par l'utilisateur, un classifieur entraîné sur des données réelles dont les prédictions agissent sur le planning, un mini-LLM créé par l'équipe et une application web complète lancée en une commande.
+
+\subsection{Limites}
+Les ordres d'atelier sont dérivés des plaques réelles par des règles ; les durées de retouche sont des hypothèses. CP-SAT peut ne pas conclure sur les grandes instances. Le mini-LLM, petit et entraîné sur un corpus court, dépend entièrement des sources qu'il reçoit.
+
+\subsection{Perspectives}
+(1) Calibrer la confiance du classifieur et mesurer l'effet de l'abstention sur le coût de retouche ; (2) donner à CP-SAT la solution de l'heuristique comme point de départ ; (3) agrandir le corpus du mini-LLM et mesurer l'effet du nombre de passages fournis.

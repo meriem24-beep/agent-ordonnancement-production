@@ -1,0 +1,7 @@
+tool_id,tool_name,compatible_machine_type,notes
+T_DEC,outillage découpe,decoupe,Outillage des lasers de découpe
+T_PLI,jeu de matrices pliage,pliage,Matrices des presses plieuses
+T_SOU,poste et consommables soudage,soudage,Consommables de soudage
+T_PEI,système peinture,peinture,Cabine de peinture
+T_ASS,outillage assemblage,assemblage,Postes d'assemblage
+T_CTL,outillage contrôle et retouche,controle,"Ponçage, nettoyage, planage, inspection"
